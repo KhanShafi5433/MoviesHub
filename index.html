@@ -1,0 +1,316 @@
+<!--
+AIM: To create a Netflix clone webpage with a navbar, hero section, movie rows, and a footer. 
+FEATURES:
+1. Fixed navbar that shrinks on scroll. 
+2. Hero section with background image, title, description, and buttons.
+3. Multiple movie rows with horizontal scrolling and hover effects.
+4. Responsive design for various screen sizes.
+5. Footer with links and region information.
+6. Auto-scrolling movie rows for enhanced user experience.
+                              
+
+                                            
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix Clone</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#111;
+        color:white;
+    }
+
+    /* NAVBAR */
+    .navbar{
+        width:100%;
+        padding:20px 40px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        position:fixed;
+        top:0;
+        background:rgba(0,0,0,0.7);
+        z-index:10;
+        transition:0.3s;
+    }
+    .navbar.shrink{
+        padding:10px 40px;
+        background:black;
+    }
+
+    .navbar img{
+        width:130px;
+    }
+
+    /* HERO */
+    .hero{
+        height:80vh;
+        background-image:url("https://www.fangoria.com/wp-content/webp-express/webp-images/doc-root/wp-content/uploads/2025/07/Screenshot-2025-07-15-at-16.48.42.png.webp");
+        background-size:cover;
+        background-position:center;
+        position:relative;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        padding-left:50px;
+    }
+
+    .hero::after{
+        content:"";
+        position:absolute;
+        left:0; bottom:0;
+        width:100%;
+        height:200px;
+        background:linear-gradient(to top, #111, transparent);
+    }
+
+    .hero h1{
+        font-size:50px;
+        font-weight:800;
+        max-width:500px;
+        text-shadow:2px 2px 4px black;
+    }
+
+    .hero p{
+        margin:20px 0;
+        max-width:500px;
+        font-size:18px;
+        text-shadow:2px 2px 4px black;
+    }
+
+    .btn{
+        padding:10px 20px;
+        font-size:18px;
+        border:0;
+        background:white;
+        color:black;
+        border-radius:5px;
+        cursor:pointer;
+        margin-right:10px;
+        font-weight:600;
+    }
+
+    .btn-secondary{
+        background:rgba(255,255,255,0.3);
+        color:white;
+    }
+
+    /* ROWS */
+    .row{
+        margin:20px;
+    }
+    .row h2{
+        margin-bottom:10px;
+        padding-left:10px;
+    }
+
+    .row-posters{
+        display:flex;
+        overflow-x:auto;
+        gap:10px;
+        padding-bottom:10px;
+        scroll-behavior:smooth;
+    }
+
+    .row-posters img{
+        width:180px;
+        border-radius:5px;
+        transition:transform 0.3s;
+        cursor:pointer;
+    }
+
+    .row-posters img:hover{
+        transform:scale(1.15);
+    }
+
+    ::-webkit-scrollbar{
+        display:none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width:768px){
+        .hero{
+            padding-left:20px;
+            height:60vh;
+        }
+        .hero h1{
+            font-size:32px;
+        }
+        .hero p{
+            font-size:16px;
+        }
+        .row-posters img{
+            width:140px;
+        }
+    }
+
+    @media (max-width:500px){
+        .navbar{
+            padding:10px 20px;
+        }
+        .navbar img{
+            width:90px;
+        }
+        .row-posters img{
+            width:120px;
+        }
+    }
+
+    /* FOOTER STYLING */
+footer {
+    background: #111;
+    color: #757575;
+    padding: 40px 50px;
+    font-size: 14px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin-bottom: 20px;
+}
+
+footer .footer-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+footer .footer-links a {
+    color: #757575;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer .footer-links a:hover {
+    color: #fff; /* White on hover like Netflix */
+}
+
+footer .footer-region {
+    color: #757575;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar" id="navbar">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Logonetflix.png">
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Stranger Things</h1>
+    <p>When a young boy disappears, a small town uncovers a mystery involving supernatural forces.</p>
+    <div>
+        <button class="btn">▶ Play</button>
+        <button class="btn btn-secondary">More Info</button>
+    </div>
+</div>
+
+<!-- ROW 1: Trending Now -->
+<div class="row">
+    <h2>Trending Now</h2>
+    <div class="row-posters auto-scroll">
+        <img src="https://image.tmdb.org/t/p/w500/5YZbUmjbMa3ClvSW1Wj3D6XGolb.jpg">
+        <img src="https://occ-0-2087-2186.1.nflxso.net/dnm/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABUo5C5tPr1CqUUBSa5Ug0RD-xgQB2HcxNq_o5uHxfg24n5mlKMcriq2XePhCzGsAZWMMJHlNDtwlt3wCTeVv3TVodmnr0ZDO4DASQMZMRn4ETlTmBVNi0XByjQt231cA8tdT.jpg?r=184">
+        <img src="https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg">
+        <img src="https://image.tmdb.org/t/p/w500/9Gtg2DzBhmYamXBS1hKAhiwbBKS.jpg">
+        <img src="https://image.tmdb.org/t/p/w500/sRLC052ieEzkQs9dEtPMfFxYkej.jpg">
+        <img src="https://image.tmdb.org/t/p/w500/9Xw0I5RV2ZqNLpul6lXKoviYg55.jpg">
+    </div>
+</div>
+
+<!-- ROW 2: Top Rated -->
+<div class="row">
+    <h2>Top Rated</h2>
+    <div class="row-posters auto-scroll">
+        <img src="https://occ-0-2087-2186.1.nflxso.net/dnm/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABXsERu0jxHBUV4fl6lvzuekLxVDnkJWqKRy8Qqa2I7LS3CcUZelrN-I14Tk3MSfk2ny6w2k1VHDGPxH7qJ-2NpWGbf6zguEjxf8.jpg?r=e5d">
+        <img src="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg">
+        <img src="https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg">
+        <img src="https://image.tmdb.org/t/p/w500/x747ZvF0CcYYTTpPRCoUrxA2cYy.jpg">
+        <img src="https://image.tmdb.org/t/p/w500/jrgifaYeUtTnaH7NF5Drkgjg2MB.jpg">
+        <img src="https://occ-0-2087-2186.1.nflxso.net/dnm/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABS3igF7o98vC4nmN3xdFpUiNGHKiKXMNsXCtJyMIw0N5SPKyB8dRTfSW5tkTGolHkmNGuiZwqHaCv7DOWT7TkTauC4FH5dIShTAQceIOy6Kvs7-0ECG1P5DU7GqrNJbEMI_N.jpg?r=27a">
+    </div>
+</div>
+
+<!-- ROW 3: Netflix Originals -->
+<div class="row">
+    <h2>Netflix Originals</h2>
+    <div class="row-posters auto-scroll">
+        <img src="https://image.tmdb.org/t/p/w500/56v2KjBlU4XaOv9rVYEQypROD7P.jpg">
+        <img src="https://occ-0-2087-2186.1.nflxso.net/dnm/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABUvQbIPXgpCDdCjDU1Ln9Hz_T9K4QWOeRqDC0_AqSS0EoDHnd3HZNvdU660QoLXfYN1J1onlnVJ6me4utt0EuPA35nq3AvkxOz4.jpg?r=00a">
+        <img src="https://occ-0-2087-2186.1.nflxso.net/dnm/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABSyEWnhjTjuqFw870rBScEnV2gTha0Gl7BmfSsX5e3RtJIM1eTzpnMRcInEiAcPfZDDUb75hwAh6s010xLSwWZvaH1iuN7CpRok.jpg?r=273">
+        <img src="https://occ-0-2087-2186.1.nflxso.net/dnm/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABUo5C5tPr1CqUUBSa5Ug0RD-xgQB2HcxNq_o5uHxfg24n5mlKMcriq2XePhCzGsAZWMMJHlNDtwlt3wCTeVv3TVodmnr0ZDO4DASQMZMRn4ETlTmBVNi0XByjQt231cA8tdT.jpg?r=18460">
+        <img src="https://occ-0-2087-2186.1.nflxso.net/dnm/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABRm796OC7r1j9ViDTbyrUSWrpx11ZybtxwW877vsv9pb7vTauicewUi9GoYgIOE66LMP9vyb9NW-IWaOzEblhcyWzbxSaqQUwAQ.jpg?r=960">
+        <img src="https://image.tmdb.org/t/p/w500/4EYPN5mVIhKLfxGruy7Dy41dTVn.jpg">
+    </div>
+</div>
+
+<script>
+/* NAVBAR SHRINK ON SCROLL */
+window.addEventListener("scroll", () => {
+    const nav = document.getElementById("navbar");
+    if(window.scrollY > 20){
+        nav.classList.add("shrink");
+    } else {
+        nav.classList.remove("shrink");
+    }
+});
+
+/* AUTO SCROLL MOVIE ROWS */
+const rows = document.querySelectorAll(".auto-scroll");
+
+rows.forEach(row => {
+    let scrollAmount = 0;
+
+    setInterval(() => {
+        scrollAmount += 2;
+        if(scrollAmount >= row.scrollWidth - row.clientWidth){
+            scrollAmount = 0;
+        }
+        row.scrollTo(scrollAmount, 0);
+    }, 25);
+});
+</script>
+
+</body>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <p>Questions? Call 1-800-000-000</p>
+        <div class="footer-links">
+            <a href="#">FAQ</a>
+            <a href="#">Help Center</a>
+            <a href="#">Account</a>
+            <a href="#">Media Center</a>
+            <a href="#">Investor Relations</a>
+            <a href="#">Jobs</a>
+            <a href="#">Ways to Watch</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy</a>
+            <a href="#">Cookie Preferences</a>
+            <a href="#">Corporate Information</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <p class="footer-region">Netflix India</p>
+    </div>
+</footer>
+
+</html>
